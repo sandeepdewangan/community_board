@@ -23,6 +23,17 @@ class SupabasePostRemoteDatasource implements PostRemoteDatasource {
       if (_supabaseClient.auth.currentUser == null) {
         throw const AuthenticationException(message: "User not authenticated");
       }
+
+      // Test Errors
+
+      // 1. Initial Loading Failure
+      // throw 'Initial Loading Failure';
+
+      // 2. Pagination Failue
+      // if (offset != 0) {
+      //   throw 'Next page fetch error';
+      // }
+
       final to = offset + limit - 1;
       final postMaps = await _supabaseClient
           .from(Views.postDisplayView)

@@ -7,6 +7,9 @@ class PostDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text("Post id 5")));
+    return Scaffold(
+      appBar: AppBar(),
+      body: const Center(child: Text("Post id 5")),
+    );
   }
 }

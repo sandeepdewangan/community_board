@@ -1,6 +1,8 @@
 import 'package:domain/post.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/bus/global_event.dart';
+import '../../../core/bus/provider/global_event_bus_provider.dart';
 import '../../../core/errors/unexpected_failure.dart';
 import '../presentation/providers/post_providers.dart';
 import 'post_list_state.dart';
@@ -13,6 +15,10 @@ const _pageSize = 5;
 class PostListController extends _$PostListController {
   @override
   FutureOr<PostListState> build() async {
+    final bus = ref.watch(globalEventBusProvider);
+    final sub = bus.stream.listen(_onGlobalEvent);
+    ref.onDispose(sub.cancel);
+
     final useCase = ref.watch(getPostUsecaseProvider);
     final result = await useCase(
       const GetPostsParams(offset: 0, limit: _pageSize),
@@ -134,5 +140,51 @@ class PostListController extends _$PostListController {
     final current = state.value;
     if (current == null) return;
     state = AsyncData(current.copyWith(transientFailure: () => null));
+  }
+
+  bool _shouldDeferGloalEvent(PostListState current) {
+    if (current.status == PostListStatus.fetchingNextPage) return false;
+
+    // return true to ignore the event
+    // becasue these two events are fetching from database. Needs to be handled to avoid duplicacy.
+    return current.status == PostListStatus.refreshing ||
+        current.status == PostListStatus.refilling;
+  }
+
+  void _onGlobalEvent(GlobalEvent event) {
+    final current = state.value;
+    if (current == null) return;
+    if (_shouldDeferGloalEvent(current)) return;
+    // Trigger event to update
+    switch (event) {
+      case PostCreatedDispatched(:final post):
+        // prepend new post
+        prependNewPost(post);
+        // scroll to top
+        requestScrollToTop();
+    }
+  }
+
+  void prependNewPost(PostDisplay newPost) {
+    final current = state.value;
+    if (current == null) return;
+    if (current.posts.any((p) => p.postId == newPost.postId)) return;
+    state = AsyncData(current.copyWith(posts: [newPost, ...current.posts]));
+  }
+
+  void requestScrollToTop() {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(
+      current.copyWith(
+        scrollToTopEventId: () => DateTime.now().microsecondsSinceEpoch,
+      ),
+    );
+  }
+
+  void consumeScrollEvent() {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(current.copyWith(scrollToTopEventId: () => null));
   }
 }

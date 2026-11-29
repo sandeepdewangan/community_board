@@ -53,6 +53,20 @@ class _PostPageState extends ConsumerState<PostPage> {
               .read(postListControllerProvider.notifier)
               .consumeTransientFailure();
         }
+        final prevScrollId = previous?.value?.scrollToTopEventId;
+        final nextScrollId = next.value?.scrollToTopEventId;
+        final didScroll = prevScrollId != nextScrollId && nextScrollId != null;
+        if (didScroll) {
+          if (!mounted) true;
+          if (_scrollController.hasClients) {
+            _scrollController.animateTo(
+              0.0,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOut,
+            );
+          }
+          ref.read(postListControllerProvider.notifier).consumeScrollEvent();
+        }
       },
     );
     final asyncState = ref.watch(postListControllerProvider);

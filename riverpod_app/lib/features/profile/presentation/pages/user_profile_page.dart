@@ -7,6 +7,9 @@ class UserProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text("User A Profile")));
+    return Scaffold(
+      appBar: AppBar(),
+      body: const Center(child: Text("User profile page")),
+    );
   }
 }
