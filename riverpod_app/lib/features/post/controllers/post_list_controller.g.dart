@@ -34,7 +34,7 @@ final class PostListControllerProvider
 }
 
 String _$postListControllerHash() =>
-    r'a1cab3632b126827e3835663fe48c2e54060dc60';
+    r'48137c97bfe720b3d40aed4ac8882bcc64b7e687';
 
 abstract class _$PostListController extends $AsyncNotifier<PostListState> {
   FutureOr<PostListState> build();

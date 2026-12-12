@@ -234,3 +234,99 @@ final class UploadPostImageUsecaseProvider
 
 String _$uploadPostImageUsecaseHash() =>
     r'73fd68f148340d4904386f521e2cdd9b853b7431';
+
+@ProviderFor(getPostDetailUsecase)
+final getPostDetailUsecaseProvider = GetPostDetailUsecaseProvider._();
+
+final class GetPostDetailUsecaseProvider
+    extends
+        $FunctionalProvider<
+          GetPostDetailUsecase,
+          GetPostDetailUsecase,
+          GetPostDetailUsecase
+        >
+    with $Provider<GetPostDetailUsecase> {
+  GetPostDetailUsecaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getPostDetailUsecaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getPostDetailUsecaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetPostDetailUsecase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetPostDetailUsecase create(Ref ref) {
+    return getPostDetailUsecase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetPostDetailUsecase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetPostDetailUsecase>(value),
+    );
+  }
+}
+
+String _$getPostDetailUsecaseHash() =>
+    r'9a5782b58d84850932ad65c5c8836abb93aafcbe';
+
+@ProviderFor(getCommentsUsecase)
+final getCommentsUsecaseProvider = GetCommentsUsecaseProvider._();
+
+final class GetCommentsUsecaseProvider
+    extends
+        $FunctionalProvider<
+          GetCommentsUsecase,
+          GetCommentsUsecase,
+          GetCommentsUsecase
+        >
+    with $Provider<GetCommentsUsecase> {
+  GetCommentsUsecaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getCommentsUsecaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getCommentsUsecaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetCommentsUsecase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetCommentsUsecase create(Ref ref) {
+    return getCommentsUsecase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetCommentsUsecase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetCommentsUsecase>(value),
+    );
+  }
+}
+
+String _$getCommentsUsecaseHash() =>
+    r'c90ef7419cd513afaef628746c0e390aa75264d6';

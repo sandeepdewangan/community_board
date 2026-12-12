@@ -162,6 +162,8 @@ class PostListController extends _$PostListController {
         prependNewPost(post);
         // scroll to top
         requestScrollToTop();
+      case PostUpdatedDispatched(:final post):
+        applyUpdatedPost(post);
     }
   }
 
@@ -180,6 +182,16 @@ class PostListController extends _$PostListController {
         scrollToTopEventId: () => DateTime.now().microsecondsSinceEpoch,
       ),
     );
+  }
+
+  void applyUpdatedPost(PostDisplay updated) {
+    final current = state.value;
+    if (current == null) return;
+    final idx = current.posts.indexWhere((p) => p.postId == updated.postId);
+    if (idx == -1) return;
+    final next = List<PostDisplay>.from(current.posts);
+    next[idx] = updated;
+    state = AsyncData(current.copyWith(posts: next));
   }
 
   void consumeScrollEvent() {

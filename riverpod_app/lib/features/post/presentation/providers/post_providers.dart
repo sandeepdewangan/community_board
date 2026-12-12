@@ -44,3 +44,17 @@ UploadPostImageUsecase uploadPostImageUsecase(Ref ref) {
     postRepository: ref.watch(postRepositoryProvider),
   );
 }
+
+@riverpod
+GetPostDetailUsecase getPostDetailUsecase(Ref ref) {
+  return GetPostDetailUsecase(
+    postRepository: ref.watch(postRepositoryProvider),
+  );
+}
+
+@riverpod
+GetCommentsUsecase getCommentsUsecase(Ref ref) {
+  return GetCommentsUsecase(
+    postRepository: ref.watch(postRepositoryProvider),
+  );
+}
