@@ -17,8 +17,10 @@ class AuthState extends Equatable {
   const AuthState._({required this.status, this.user});
 
   const AuthState.unknown() : this._(status: AuthStatus.unknown);
+
   const AuthState.authenticated(UserEntity user)
     : this._(status: AuthStatus.authenticated, user: user);
+
   const AuthState.unauthenticated()
     : this._(status: AuthStatus.unauthenticated);
 
@@ -32,9 +34,11 @@ class AuthState extends Equatable {
 @riverpod
 class AuthController extends _$AuthController {
   StreamSubscription<UserEntity?>? _authStateSubscription;
+
   @override
   AuthState build() {
     final repo = ref.watch(authRepositoryProvider);
+
     _authStateSubscription = repo.onAuthStateChanged.listen((user) {
       state = user == null
           ? const AuthState.unauthenticated()
@@ -45,11 +49,12 @@ class AuthController extends _$AuthController {
       _authStateSubscription?.cancel();
       _authStateSubscription = null;
     });
+
     return const AuthState.unknown();
   }
 
   Future<Either<Failure, void>> logout() async {
-    final usecase = ref.read(logoutUsecaseProvider);
-    return await usecase(const NoParams());
+    final useCase = ref.read(logoutUseCaseProvider);
+    return await useCase(const NoParams());
   }
 }

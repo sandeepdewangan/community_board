@@ -3,10 +3,10 @@ import 'package:core/usecase.dart';
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 
-import '../repositories/repositories.dart';
+import '../repositories/auth_repository.dart';
 
 class SignupParams extends Equatable {
-  const new({
+  const SignupParams({
     required this.email,
     required this.password,
     required this.username,
@@ -20,8 +20,8 @@ class SignupParams extends Equatable {
   List<Object> get props => [email, password, username];
 }
 
-class SignupUsecase implements UseCase<void, SignupParams> {
-  new({required this._authRepository});
+class SignupUseCase implements UseCase<void, SignupParams> {
+  SignupUseCase({required this._authRepository});
 
   final AuthRepository _authRepository;
 

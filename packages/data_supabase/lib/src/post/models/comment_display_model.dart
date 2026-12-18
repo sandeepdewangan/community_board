@@ -5,7 +5,7 @@ part 'comment_display_model.g.dart';
 
 @JsonSerializable(createToJson: false)
 class CommentDisplayModel extends CommentDisplay {
-  const new({
+  const CommentDisplayModel({
     required super.id,
     required super.postId,
     required super.content,

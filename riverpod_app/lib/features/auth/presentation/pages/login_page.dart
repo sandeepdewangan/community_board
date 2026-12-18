@@ -1,16 +1,16 @@
 import 'package:core/utils.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:string_validator/string_validator.dart' as validator;
 
 import '../../../../core/config/router/route_constants.dart';
 import '../../../../core/errors/presentation_failure_exception.dart';
-import '../mutations/auth_mutation.dart';
+import '../mutations/auth_mutations.dart';
 
 class LoginPage extends ConsumerStatefulWidget {
-  const new({super.key});
+  const LoginPage({super.key});
 
   @override
   ConsumerState<LoginPage> createState() => _LoginPageState();
@@ -19,6 +19,7 @@ class LoginPage extends ConsumerStatefulWidget {
 class _LoginPageState extends ConsumerState<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   AutovalidateMode _autovalidateMode = AutovalidateMode.disabled;
+
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -33,6 +34,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     setState(() {
       _autovalidateMode = AutovalidateMode.always;
     });
+
     final form = _formKey.currentState;
     if (form == null || !form.validate()) return;
 
@@ -45,7 +47,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<MutationState<void>>(loginMutation, (prev, next) {
+    ref.listen<MutationState<void>>(loginMutation, (previous, next) {
       switch (next) {
         case MutationError(:final error):
           showErrorSnackbar(
@@ -55,6 +57,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         case _:
       }
     });
+
     final loginState = ref.watch(loginMutation);
     final isLoading = loginState is MutationPending;
 
@@ -79,6 +82,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     const SizedBox(height: 32),
+
                     TextFormField(
                       controller: _emailController,
                       decoration: const InputDecoration(labelText: 'Email'),
@@ -87,7 +91,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           return 'Please enter your email.';
                         }
                         if (!validator.isEmail(value.trim())) {
-                          return 'Please enter valid email.';
+                          return 'Please enter a valid email.';
                         }
                         return null;
                       },
@@ -96,22 +100,23 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       enabled: !isLoading,
                     ),
                     const SizedBox(height: 16),
+
                     TextFormField(
                       controller: _passwordController,
                       decoration: const InputDecoration(
                         labelText: 'Password',
-                        hintText: '6 to 20 Characters',
+                        hintText: '6 to 20 characters',
                       ),
                       obscureText: true,
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your password.';
+                          return 'Please enter password.';
                         }
                         if (value.trim().length < 6) {
-                          return 'Please enter atleast 6 characters for the password.';
+                          return 'Please enter at least 6 characters for password.';
                         }
                         if (value.trim().length > 20) {
-                          return 'Please enter a password upto 20 characters long.';
+                          return 'Please enter a password up to 20 characters long.';
                         }
                         return null;
                       },
@@ -120,6 +125,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       enabled: !isLoading,
                     ),
                     const SizedBox(height: 24),
+
                     ElevatedButton(
                       onPressed: isLoading ? null : _submit,
                       child: isLoading
@@ -131,16 +137,17 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Text("Login"),
+                          : const Text('Login'),
                     ),
                     const SizedBox(height: 16),
+
                     TextButton(
                       onPressed: isLoading
                           ? null
                           : () {
                               context.goNamed(RouteNames.signup);
                             },
-                      child: const Text('Not a member? Signup!'),
+                      child: const Text('Not a member? Sign Up!'),
                     ),
                   ],
                 ),

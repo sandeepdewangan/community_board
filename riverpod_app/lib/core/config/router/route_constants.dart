@@ -1,4 +1,4 @@
-abstract class RoutePath {
+abstract class RoutePaths {
   static const String splash = '/splash';
   static const String login = '/login';
   static const String signup = '/signup';
@@ -7,6 +7,7 @@ abstract class RoutePath {
   static const String search = '/search';
   static const String profile = '/profile';
 
+  // sub-routes
   // /post-detail/:postId/edit
   static const String postEdit = 'edit';
 
@@ -27,10 +28,9 @@ abstract class RouteNames {
   static const String search = 'search';
   static const String profile = 'profile';
 
+  static const String postDetail = 'postDetail';
   static const String postEdit = 'postEdit';
   static const String profileEdit = 'profileEdit';
-
   static const String postCreate = 'postCreate';
   static const String userDetail = 'userDetail';
-  static const String postDetail = 'postDetail';
 }

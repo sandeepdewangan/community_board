@@ -1,7 +1,7 @@
 import 'package:core/errors.dart';
 
 class PresentationFailureException implements Exception {
-  new(this.failure);
+  PresentationFailureException(this.failure);
 
   final Failure failure;
 

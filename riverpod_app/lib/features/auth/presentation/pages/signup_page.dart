@@ -1,16 +1,16 @@
 import 'package:core/utils.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:string_validator/string_validator.dart' as validator;
 
 import '../../../../core/config/router/route_constants.dart';
 import '../../../../core/errors/presentation_failure_exception.dart';
-import '../mutations/auth_mutation.dart';
+import '../mutations/auth_mutations.dart';
 
 class SignupPage extends ConsumerStatefulWidget {
-  const new({super.key});
+  const SignupPage({super.key});
 
   @override
   ConsumerState<SignupPage> createState() => _SignupPageState();
@@ -19,6 +19,7 @@ class SignupPage extends ConsumerStatefulWidget {
 class _SignupPageState extends ConsumerState<SignupPage> {
   final _formKey = GlobalKey<FormState>();
   AutovalidateMode _autovalidateMode = AutovalidateMode.disabled;
+
   final _usernameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -26,10 +27,10 @@ class _SignupPageState extends ConsumerState<SignupPage> {
 
   @override
   void dispose() {
+    _usernameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
-    _usernameController.dispose();
     super.dispose();
   }
 
@@ -37,20 +38,21 @@ class _SignupPageState extends ConsumerState<SignupPage> {
     setState(() {
       _autovalidateMode = AutovalidateMode.always;
     });
+
     final form = _formKey.currentState;
     if (form == null || !form.validate()) return;
 
     await runSignup(
       ref: ref,
-      username: _usernameController.text.trim(),
       email: _emailController.text.trim(),
       password: _passwordController.text.trim(),
+      username: _usernameController.text.trim(),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<MutationState<void>>(signupMutation, (prev, next) {
+    ref.listen<MutationState<void>>(signupMutation, (previous, next) {
       switch (next) {
         case MutationError(:final error):
           showErrorSnackbar(
@@ -60,6 +62,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
         case _:
       }
     });
+
     final signupState = ref.watch(signupMutation);
     final isLoading = signupState is MutationPending;
 
@@ -84,6 +87,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
                     const SizedBox(height: 32),
+
                     TextFormField(
                       controller: _usernameController,
                       decoration: const InputDecoration(
@@ -92,13 +96,13 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your username.';
+                          return 'Please enter username.';
                         }
                         if (value.trim().length < 2) {
-                          return 'Please enter atleast 2 characters for the username.';
+                          return 'Please enter at least 2 characters for username.';
                         }
                         if (value.trim().length > 20) {
-                          return 'Please enter a username upto 20 characters long.';
+                          return 'Please enter a username up to 20 characters long.';
                         }
                         return null;
                       },
@@ -106,6 +110,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                       enabled: !isLoading,
                     ),
                     const SizedBox(height: 16),
+
                     TextFormField(
                       controller: _emailController,
                       decoration: const InputDecoration(labelText: 'Email'),
@@ -114,7 +119,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                           return 'Please enter your email.';
                         }
                         if (!validator.isEmail(value.trim())) {
-                          return 'Please enter valid email.';
+                          return 'Please enter a valid email.';
                         }
                         return null;
                       },
@@ -123,22 +128,23 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                       enabled: !isLoading,
                     ),
                     const SizedBox(height: 16),
+
                     TextFormField(
                       controller: _passwordController,
                       decoration: const InputDecoration(
                         labelText: 'Password',
-                        hintText: '6 to 20 Characters',
+                        hintText: '6 to 20 characters',
                       ),
                       obscureText: true,
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your password.';
+                          return 'Please enter password.';
                         }
                         if (value.trim().length < 6) {
-                          return 'Please enter atleast 6 characters for the password.';
+                          return 'Please enter at least 6 characters for password.';
                         }
                         if (value.trim().length > 20) {
-                          return 'Please enter a password upto 20 characters long.';
+                          return 'Please enter a password up to 20 characters long.';
                         }
                         return null;
                       },
@@ -146,18 +152,19 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                       enabled: !isLoading,
                     ),
                     const SizedBox(height: 16),
+
                     TextFormField(
                       controller: _confirmPasswordController,
                       decoration: const InputDecoration(
-                        labelText: 'Confirm Password',
+                        labelText: 'Confirm password',
                       ),
                       obscureText: true,
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter your password.';
+                          return 'Please enter your confirmation password.';
                         }
                         if (value != _passwordController.text) {
-                          return 'Password does not match.';
+                          return 'The password does not match.';
                         }
                         return null;
                       },
@@ -166,6 +173,7 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                       enabled: !isLoading,
                     ),
                     const SizedBox(height: 24),
+
                     ElevatedButton(
                       onPressed: isLoading ? null : _submit,
                       child: isLoading
@@ -177,9 +185,10 @@ class _SignupPageState extends ConsumerState<SignupPage> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Text("Signup"),
+                          : const Text('Sign Up'),
                     ),
                     const SizedBox(height: 16),
+
                     TextButton(
                       onPressed: isLoading
                           ? null

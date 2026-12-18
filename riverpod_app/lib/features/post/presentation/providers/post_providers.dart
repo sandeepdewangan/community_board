@@ -6,13 +6,13 @@ import '../../../../core/providers/supabase_providers.dart';
 
 part 'post_providers.g.dart';
 
-// ---------------------------------------------------
-// Data Layer Provider
-// ---------------------------------------------------
+//-------------------------------------------------------------
+// Data sources / repositories (DI only)
+// ------------------------------------------------------------
 
 @riverpod
-PostRemoteDatasource postRemoteDataSource(Ref ref) {
-  return SupabasePostRemoteDatasource(
+PostRemoteDataSource postRemoteDataSource(Ref ref) {
+  return SupabasePostRemoteDataSource(
     supabaseClient: ref.watch(supabaseClientProvider),
   );
 }
@@ -20,41 +20,87 @@ PostRemoteDatasource postRemoteDataSource(Ref ref) {
 @riverpod
 PostRepository postRepository(Ref ref) {
   return PostRepositoryImpl(
-    postRemoteDatasource: ref.watch(postRemoteDataSourceProvider),
+    postRemoteDataSource: ref.watch(postRemoteDataSourceProvider),
   );
 }
 
-// ---------------------------------------------------
-// Domain Layer Provider
-// ---------------------------------------------------
+// ------------------------------------------------------------
+// UseCases (DI only)
+// ------------------------------------------------------------
 
 @riverpod
-GetPostsUsecase getPostUsecase(Ref ref) {
-  return GetPostsUsecase(postRepository: ref.watch(postRepositoryProvider));
+GetPostsUseCase getPostsUseCase(Ref ref) {
+  return GetPostsUseCase(postRepository: ref.watch(postRepositoryProvider));
 }
 
 @riverpod
-CreatePostUsecase createPostUsecase(Ref ref) {
-  return CreatePostUsecase(postRepository: ref.watch(postRepositoryProvider));
+CreatePostUseCase createPostUseCase(Ref ref) {
+  return CreatePostUseCase(postRepository: ref.watch(postRepositoryProvider));
 }
 
 @riverpod
-UploadPostImageUsecase uploadPostImageUsecase(Ref ref) {
-  return UploadPostImageUsecase(
+UploadPostImageUseCase uploadPostImageUseCase(Ref ref) {
+  return UploadPostImageUseCase(
     postRepository: ref.watch(postRepositoryProvider),
   );
 }
 
 @riverpod
-GetPostDetailUsecase getPostDetailUsecase(Ref ref) {
-  return GetPostDetailUsecase(
+GetPostDetailUseCase getPostDetailUseCase(Ref ref) {
+  return GetPostDetailUseCase(
     postRepository: ref.watch(postRepositoryProvider),
   );
 }
 
 @riverpod
-GetCommentsUsecase getCommentsUsecase(Ref ref) {
-  return GetCommentsUsecase(
+DeletePostUseCase deletePostUseCase(Ref ref) {
+  return DeletePostUseCase(postRepository: ref.watch(postRepositoryProvider));
+}
+
+@riverpod
+DeletePostFolderUseCase deletePostFolderUseCase(Ref ref) {
+  return DeletePostFolderUseCase(
     postRepository: ref.watch(postRepositoryProvider),
   );
+}
+
+@riverpod
+UpdatePostUseCase updatePostUseCase(Ref ref) {
+  return UpdatePostUseCase(postRepository: ref.watch(postRepositoryProvider));
+}
+
+@riverpod
+GetCommentsUseCase getCommentsUseCase(Ref ref) {
+  return GetCommentsUseCase(postRepository: ref.watch(postRepositoryProvider));
+}
+
+@riverpod
+ToggleLikeUseCase toggleLikeUseCase(Ref ref) {
+  return ToggleLikeUseCase(postRepository: ref.watch(postRepositoryProvider));
+}
+
+@riverpod
+CreateCommentUseCase createCommentUseCase(Ref ref) {
+  return CreateCommentUseCase(
+    postRepository: ref.watch(postRepositoryProvider),
+  );
+}
+
+@riverpod
+DeleteCommentUseCase deleteCommentUseCase(Ref ref) {
+  return DeleteCommentUseCase(
+    postRepository: ref.watch(postRepositoryProvider),
+  );
+}
+
+@riverpod
+UpdateCommentUseCase updateCommentUseCase(Ref ref) {
+  return UpdateCommentUseCase(
+    postRepository: ref.watch(postRepositoryProvider),
+  );
+}
+
+@riverpod
+GetMyPostsUseCase getMyPostsUseCase(Ref ref) {
+  return GetMyPostsUseCase(postRepository: ref.watch(postRepositoryProvider));
 }

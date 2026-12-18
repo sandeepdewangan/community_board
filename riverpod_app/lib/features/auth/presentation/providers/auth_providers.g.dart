@@ -96,127 +96,127 @@ final class AuthRepositoryProvider
   }
 }
 
-String _$authRepositoryHash() => r'a8db7655bfbba837f6ce061e6ddfe0b3e8742a2c';
+String _$authRepositoryHash() => r'fa7441dad338ec76519f1c2360eeec578a6d0ad8';
 
-@ProviderFor(signupUsecase)
-final signupUsecaseProvider = SignupUsecaseProvider._();
+@ProviderFor(signupUseCase)
+final signupUseCaseProvider = SignupUseCaseProvider._();
 
-final class SignupUsecaseProvider
-    extends $FunctionalProvider<SignupUsecase, SignupUsecase, SignupUsecase>
-    with $Provider<SignupUsecase> {
-  SignupUsecaseProvider._()
+final class SignupUseCaseProvider
+    extends $FunctionalProvider<SignupUseCase, SignupUseCase, SignupUseCase>
+    with $Provider<SignupUseCase> {
+  SignupUseCaseProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'signupUsecaseProvider',
+        name: r'signupUseCaseProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$signupUsecaseHash();
+  String debugGetCreateSourceHash() => _$signupUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<SignupUsecase> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<SignupUseCase> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  SignupUsecase create(Ref ref) {
-    return signupUsecase(ref);
+  SignupUseCase create(Ref ref) {
+    return signupUseCase(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(SignupUsecase value) {
+  Override overrideWithValue(SignupUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<SignupUsecase>(value),
+      providerOverride: $SyncValueProvider<SignupUseCase>(value),
     );
   }
 }
 
-String _$signupUsecaseHash() => r'4c449cac4dcf611129dee6d08db1587d81769a29';
+String _$signupUseCaseHash() => r'039f8eebf27d39d4a5543e431ff8101c781baedf';
 
-@ProviderFor(loginUsecase)
-final loginUsecaseProvider = LoginUsecaseProvider._();
+@ProviderFor(loginUseCase)
+final loginUseCaseProvider = LoginUseCaseProvider._();
 
-final class LoginUsecaseProvider
-    extends $FunctionalProvider<LoginUsecase, LoginUsecase, LoginUsecase>
-    with $Provider<LoginUsecase> {
-  LoginUsecaseProvider._()
+final class LoginUseCaseProvider
+    extends $FunctionalProvider<LoginUseCase, LoginUseCase, LoginUseCase>
+    with $Provider<LoginUseCase> {
+  LoginUseCaseProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'loginUsecaseProvider',
+        name: r'loginUseCaseProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$loginUsecaseHash();
+  String debugGetCreateSourceHash() => _$loginUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<LoginUsecase> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<LoginUseCase> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  LoginUsecase create(Ref ref) {
-    return loginUsecase(ref);
+  LoginUseCase create(Ref ref) {
+    return loginUseCase(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(LoginUsecase value) {
+  Override overrideWithValue(LoginUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<LoginUsecase>(value),
+      providerOverride: $SyncValueProvider<LoginUseCase>(value),
     );
   }
 }
 
-String _$loginUsecaseHash() => r'01c9e0f2bc704cc087ba127eefda723e7b9c840c';
+String _$loginUseCaseHash() => r'e227d954ed52efba09f5f46041d1d73de65f6cda';
 
-@ProviderFor(logoutUsecase)
-final logoutUsecaseProvider = LogoutUsecaseProvider._();
+@ProviderFor(logoutUseCase)
+final logoutUseCaseProvider = LogoutUseCaseProvider._();
 
-final class LogoutUsecaseProvider
-    extends $FunctionalProvider<LogoutUsecase, LogoutUsecase, LogoutUsecase>
-    with $Provider<LogoutUsecase> {
-  LogoutUsecaseProvider._()
+final class LogoutUseCaseProvider
+    extends $FunctionalProvider<LogoutUseCase, LogoutUseCase, LogoutUseCase>
+    with $Provider<LogoutUseCase> {
+  LogoutUseCaseProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'logoutUsecaseProvider',
+        name: r'logoutUseCaseProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$logoutUsecaseHash();
+  String debugGetCreateSourceHash() => _$logoutUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<LogoutUsecase> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<LogoutUseCase> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  LogoutUsecase create(Ref ref) {
-    return logoutUsecase(ref);
+  LogoutUseCase create(Ref ref) {
+    return logoutUseCase(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(LogoutUsecase value) {
+  Override overrideWithValue(LogoutUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<LogoutUsecase>(value),
+      providerOverride: $SyncValueProvider<LogoutUseCase>(value),
     );
   }
 }
 
-String _$logoutUsecaseHash() => r'f82a84a6d12e6c5c4d88f421af3675c9b1f9c8ed';
+String _$logoutUseCaseHash() => r'd503f6babe67bb0faf8fb28e82570d2085a72a0d';

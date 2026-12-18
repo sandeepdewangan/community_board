@@ -3,7 +3,8 @@ import 'package:core/usecase.dart';
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 
-import '../../../post.dart';
+import '../entities/comment_display.dart';
+import '../repositories/post_repository.dart';
 
 class GetCommentsParams extends Equatable {
   const GetCommentsParams({
@@ -20,9 +21,9 @@ class GetCommentsParams extends Equatable {
   List<Object> get props => [postId, offset, limit];
 }
 
-class GetCommentsUsecase
+class GetCommentsUseCase
     implements UseCase<List<CommentDisplay>, GetCommentsParams> {
-  new({required this._postRepository});
+  GetCommentsUseCase({required this._postRepository});
 
   final PostRepository _postRepository;
 

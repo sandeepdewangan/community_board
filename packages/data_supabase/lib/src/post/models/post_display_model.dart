@@ -5,7 +5,7 @@ part 'post_display_model.g.dart';
 
 @JsonSerializable(createToJson: false)
 class PostDisplayModel extends PostDisplay {
-  const new({
+  const PostDisplayModel({
     required super.postId,
     required super.title,
     required super.content,

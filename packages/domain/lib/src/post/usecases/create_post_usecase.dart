@@ -3,7 +3,8 @@ import 'package:core/usecase.dart';
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 
-import '../../../post.dart';
+import '../entities/post_display.dart';
+import '../repositories/post_repository.dart';
 
 class CreatePostParams extends Equatable {
   const CreatePostParams({
@@ -22,8 +23,9 @@ class CreatePostParams extends Equatable {
   List<Object?> get props => [postId, title, content, imageUrl];
 }
 
-class CreatePostUsecase implements UseCase<PostDisplay, CreatePostParams> {
-  const CreatePostUsecase({required this._postRepository});
+class CreatePostUseCase implements UseCase<PostDisplay, CreatePostParams> {
+  CreatePostUseCase({required this._postRepository});
+
   final PostRepository _postRepository;
 
   @override

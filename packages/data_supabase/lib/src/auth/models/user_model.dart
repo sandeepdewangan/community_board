@@ -6,7 +6,7 @@ part 'user_model.g.dart';
 
 @JsonSerializable(createToJson: false)
 class UserModel extends UserEntity {
-  const new({
+  const UserModel({
     required super.id,
     required super.username,
     super.avatarUrl,
@@ -14,20 +14,19 @@ class UserModel extends UserEntity {
   });
 
   factory UserModel.fromSupabaseUser(User user) {
-    final metadata = user.userMetadata ?? {};
+    final metaData = user.userMetadata ?? {};
 
     return UserModel(
       id: user.id,
-      username: metadata['username'] as String? ?? '',
-      avatarUrl: metadata['avatar_url'] as String?,
-      role: metadata['role'] as String? ?? '',
+      username: metaData['username'] as String? ?? '',
+      avatarUrl: metaData['avatar_url'] as String?,
+      role: metaData['role'] as String? ?? 'user',
     );
   }
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
       _$UserModelFromJson(json);
 
-  // We override the avatarUrl because of the Supabase API returns 'avatar_url'
   @JsonKey(name: 'avatar_url')
   @override
   String? get avatarUrl;

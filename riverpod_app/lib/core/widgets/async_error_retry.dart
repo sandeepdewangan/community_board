@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 class AsyncErrorRetryBody extends StatelessWidget {
-  const new({
+  const AsyncErrorRetryBody({
     super.key,
     required this.message,
     required this.onRetry,
@@ -22,17 +22,14 @@ class AsyncErrorRetryBody extends StatelessWidget {
       children: [
         Text(message, textAlign: TextAlign.center),
         SizedBox(height: spacing),
-        ElevatedButton(
-          onPressed: onRetry,
-          child: Text(retryLabel),
-        ),
+        ElevatedButton(onPressed: onRetry, child: Text(retryLabel)),
       ],
     );
   }
 }
 
 class AsyncErrorRetryCentered extends StatelessWidget {
-  const new({
+  const AsyncErrorRetryCentered({
     super.key,
     required this.message,
     required this.onRetry,
@@ -43,8 +40,8 @@ class AsyncErrorRetryCentered extends StatelessWidget {
 
   final String message;
   final VoidCallback onRetry;
-  final double spacing;
   final EdgeInsets padding;
+  final double spacing;
   final String retryLabel;
 
   @override
@@ -64,7 +61,7 @@ class AsyncErrorRetryCentered extends StatelessWidget {
 }
 
 class AsyncErrorRetryScaffold extends StatelessWidget {
-  const new({
+  const AsyncErrorRetryScaffold({
     super.key,
     required this.message,
     required this.onRetry,
@@ -82,6 +79,7 @@ class AsyncErrorRetryScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: appBar,
       body: AsyncErrorRetryCentered(
         message: message,
         onRetry: onRetry,
@@ -93,7 +91,7 @@ class AsyncErrorRetryScaffold extends StatelessWidget {
 }
 
 class AsyncErrorRetrySliver extends StatelessWidget {
-  const new({
+  const AsyncErrorRetrySliver({
     super.key,
     required this.message,
     required this.onRetry,

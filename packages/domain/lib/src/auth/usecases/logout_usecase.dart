@@ -2,10 +2,10 @@ import 'package:core/errors.dart';
 import 'package:core/usecase.dart';
 import 'package:fpdart/fpdart.dart';
 
-import '../repositories/repositories.dart';
+import '../repositories/auth_repository.dart';
 
-class LogoutUsecase implements UseCase<void, NoParams> {
-  new({required this._authRepository});
+class LogoutUseCase implements UseCase<void, NoParams> {
+  LogoutUseCase({required this._authRepository});
 
   final AuthRepository _authRepository;
 

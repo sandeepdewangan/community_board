@@ -1,8 +1,8 @@
-import 'dart:ui';
+import 'package:flutter/gestures.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/config/router/router_provider.dart';
@@ -10,6 +10,7 @@ import 'core/config/router/router_provider.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env');
+
   await Supabase.initialize(
     url: dotenv.env['SUPABASE_URL']!,
     publishableKey: dotenv.env['SUPABASE_PUBLISHABLE_KEY']!,
@@ -24,9 +25,7 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp.router(
-      title: 'Community Board App',
-      // Pull to refresh in mobile devices working fine but not on browsers.
-      // Enable it by doing below
+      title: 'Community Board Riverpod',
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         dragDevices: {
           PointerDeviceKind.mouse,
@@ -35,7 +34,9 @@ class MyApp extends ConsumerWidget {
         },
       ),
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
       routerConfig: ref.watch(routerProvider),
     );
   }

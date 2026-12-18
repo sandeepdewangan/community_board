@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 class SplashPage extends StatelessWidget {
-  const new({super.key});
+  const SplashPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text("Splash Page")));
+    return const Scaffold(body: Center(child: CircularProgressIndicator()));
   }
 }

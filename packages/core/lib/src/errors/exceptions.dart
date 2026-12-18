@@ -4,7 +4,7 @@ class AppException implements Exception {
   final String message;
 
   @override
-  String toString() => 'AppException(message: $message)';
+  String toString() => '${runtimeType.toString()}: $message';
 }
 
 class AuthenticationException extends AppException {
@@ -15,16 +15,12 @@ class DatabaseException extends AppException {
   const DatabaseException({required super.message});
 }
 
-class PermissionException extends AppException {
+class PermissionException extends DatabaseException {
   const PermissionException({required super.message});
 }
 
-class NotFoundException extends AppException {
+class NotFoundException extends DatabaseException {
   const NotFoundException({required super.message});
-}
-
-class StorageException extends AppException {
-  const StorageException({required super.message});
 }
 
 class StorageServerException extends AppException {
@@ -34,11 +30,11 @@ class StorageServerException extends AppException {
 class NetworkException extends AppException {
   const NetworkException({
     super.message =
-        'Network connection failed. '
+        'Newtork connection failed. '
         'Please check your internet connection',
   });
 }
 
 class UnknownException extends AppException {
-  const UnknownException({super.message = 'An unkown error has occured.'});
+  const UnknownException({super.message = 'An unknown error occurred.'});
 }

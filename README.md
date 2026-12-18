@@ -1,5 +1,27 @@
 # Community Board App
 
+## Scalable Flutter: Supabase, Clean Architecture & Riverpod
+
+This repository is a tutorial project that walks you through building a scalable Flutter app using **Supabase, Clean Architecture, and Riverpod**.
+
+It adopts a monorepo structure, separating business logic and data layers, and allowing them to be shared across multiple app packages.
+
+## Project Architecture
+This project follows the principles of **Clean Architecture** to separate concerns.
+
+### Packages (Shared)
+The code in the `packages/` folder is pure Dart and handles the data layer, and can be reused with any state management library.
+
+- **[core](packages/core)**: Contains common utilities, error handling (Failures/Exceptions), and common UI components used across the app.
+- **[domain](packages/domain)**: **The core of the app (Pure Dart).** Contains entities, use cases, and repository interfaces, with no external dependencies.
+- **[data_supabase](packages/data_supabase)**: Implements the `domain` layer interfaces, and contains data sources and models that use Supabase as a backend.
+
+### Apps (Presentation Layer)
+These are apps implemented with different state management methods, referencing the same `domain` and `data` packages.
+
+- **[riverpod_app](riverpod_app)**: The main application that implements state management using the `flutter_riverpod` package.
+
+
 ## Initial Setup
 
 ### Packages

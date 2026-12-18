@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:core/errors.dart';
 import 'package:core/constants.dart';
+import 'package:core/errors.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/user_model.dart';
-import 'datasources.dart';
+import 'auth_remote_data_source.dart';
 
 class SupabaseAuthRemoteDataSource implements AuthRemoteDataSource {
-  new({required this._supabaseClient});
+  SupabaseAuthRemoteDataSource({required this._supabaseClient});
 
   final SupabaseClient _supabaseClient;
 
@@ -28,17 +28,22 @@ class SupabaseAuthRemoteDataSource implements AuthRemoteDataSource {
     required String username,
   }) async {
     try {
-      final AuthResponse authResponse = await _supabaseClient.auth.signUp(
+      final AuthResponse response = await _supabaseClient.auth.signUp(
         email: email,
         password: password,
         data: {'username': username, 'role': Roles.user},
       );
-      final User? user = authResponse.user;
+
+      final User? user = response.user;
+
       if (user == null) {
         throw const AuthenticationException(
-          message: 'Registration was successfull, but the user info could not be retrieved.',
+          message:
+              'Registration was successful, '
+              'but user information could not be retrieved. (User is null)',
         );
       }
+
       return UserModel.fromSupabaseUser(user);
     } on AuthException catch (e) {
       throw AuthenticationException(message: e.message);
@@ -48,7 +53,7 @@ class SupabaseAuthRemoteDataSource implements AuthRemoteDataSource {
       throw const NetworkException();
     } catch (e) {
       throw UnknownException(
-        message: "An unexcepted error occurred while signup: ${e.toString()}",
+        message: 'An unexpected error occurred while signup: ${e.toString()}',
       );
     }
   }
@@ -59,14 +64,19 @@ class SupabaseAuthRemoteDataSource implements AuthRemoteDataSource {
     required String password,
   }) async {
     try {
-      final AuthResponse authResponse = await _supabaseClient.auth
+      final AuthResponse response = await _supabaseClient.auth
           .signInWithPassword(email: email, password: password);
-      final User? user = authResponse.user;
+
+      final User? user = response.user;
+
       if (user == null) {
         throw const AuthenticationException(
-          message: 'Signin was successfull, but the user info could not be retrieved.',
+          message:
+              'Sign in was successful, '
+              'but user information could not be retrieved. (User is null)',
         );
       }
+
       return UserModel.fromSupabaseUser(user);
     } on AuthException catch (e) {
       throw AuthenticationException(message: e.message);
@@ -76,7 +86,7 @@ class SupabaseAuthRemoteDataSource implements AuthRemoteDataSource {
       throw const NetworkException();
     } catch (e) {
       throw UnknownException(
-        message: "An unexcepted error occurred while signup: ${e.toString()}",
+        message: 'An unexpected error occurred while login: ${e.toString()}',
       );
     }
   }
@@ -91,7 +101,8 @@ class SupabaseAuthRemoteDataSource implements AuthRemoteDataSource {
       throw const NetworkException();
     } catch (e) {
       throw UnknownException(
-        message: "An unexcepted error occurred while signup: ${e.toString()}",
+        message:
+            'An unexpected error occurred while logging out: ${e.toString()}',
       );
     }
   }

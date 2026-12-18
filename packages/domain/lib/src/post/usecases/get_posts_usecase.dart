@@ -16,8 +16,8 @@ class GetPostsParams extends Equatable {
   List<Object> get props => [offset, limit];
 }
 
-class GetPostsUsecase implements UseCase<List<PostDisplay>, GetPostsParams> {
-  GetPostsUsecase({required this._postRepository});
+class GetPostsUseCase implements UseCase<List<PostDisplay>, GetPostsParams> {
+  GetPostsUseCase({required this._postRepository});
 
   final PostRepository _postRepository;
 

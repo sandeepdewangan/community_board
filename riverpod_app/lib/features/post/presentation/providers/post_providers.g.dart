@@ -15,11 +15,11 @@ final postRemoteDataSourceProvider = PostRemoteDataSourceProvider._();
 final class PostRemoteDataSourceProvider
     extends
         $FunctionalProvider<
-          PostRemoteDatasource,
-          PostRemoteDatasource,
-          PostRemoteDatasource
+          PostRemoteDataSource,
+          PostRemoteDataSource,
+          PostRemoteDataSource
         >
-    with $Provider<PostRemoteDatasource> {
+    with $Provider<PostRemoteDataSource> {
   PostRemoteDataSourceProvider._()
     : super(
         from: null,
@@ -36,26 +36,26 @@ final class PostRemoteDataSourceProvider
 
   @$internal
   @override
-  $ProviderElement<PostRemoteDatasource> $createElement(
+  $ProviderElement<PostRemoteDataSource> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  PostRemoteDatasource create(Ref ref) {
+  PostRemoteDataSource create(Ref ref) {
     return postRemoteDataSource(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(PostRemoteDatasource value) {
+  Override overrideWithValue(PostRemoteDataSource value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<PostRemoteDatasource>(value),
+      providerOverride: $SyncValueProvider<PostRemoteDataSource>(value),
     );
   }
 }
 
 String _$postRemoteDataSourceHash() =>
-    r'd7a58caa4c778832dcee962af1cb6bffaf77cd30';
+    r'5340892914f0bee703c476fae02913f0a3e59b7e';
 
 @ProviderFor(postRepository)
 final postRepositoryProvider = PostRepositoryProvider._();
@@ -96,237 +96,617 @@ final class PostRepositoryProvider
   }
 }
 
-String _$postRepositoryHash() => r'32c85f5ccfbfa34ddd587f998188f5f850b115f3';
+String _$postRepositoryHash() => r'73718fb388a06845d5f75ce48eaba33022cb74dc';
 
-@ProviderFor(getPostUsecase)
-final getPostUsecaseProvider = GetPostUsecaseProvider._();
+@ProviderFor(getPostsUseCase)
+final getPostsUseCaseProvider = GetPostsUseCaseProvider._();
 
-final class GetPostUsecaseProvider
+final class GetPostsUseCaseProvider
     extends
-        $FunctionalProvider<GetPostsUsecase, GetPostsUsecase, GetPostsUsecase>
-    with $Provider<GetPostsUsecase> {
-  GetPostUsecaseProvider._()
+        $FunctionalProvider<GetPostsUseCase, GetPostsUseCase, GetPostsUseCase>
+    with $Provider<GetPostsUseCase> {
+  GetPostsUseCaseProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'getPostUsecaseProvider',
+        name: r'getPostsUseCaseProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$getPostUsecaseHash();
+  String debugGetCreateSourceHash() => _$getPostsUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<GetPostsUsecase> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<GetPostsUseCase> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  GetPostsUsecase create(Ref ref) {
-    return getPostUsecase(ref);
+  GetPostsUseCase create(Ref ref) {
+    return getPostsUseCase(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(GetPostsUsecase value) {
+  Override overrideWithValue(GetPostsUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<GetPostsUsecase>(value),
+      providerOverride: $SyncValueProvider<GetPostsUseCase>(value),
     );
   }
 }
 
-String _$getPostUsecaseHash() => r'4674bd6258451763277c0328f936f1c1c737b982';
+String _$getPostsUseCaseHash() => r'be12e287cba87258548349c3d7693e984cc34544';
 
-@ProviderFor(createPostUsecase)
-final createPostUsecaseProvider = CreatePostUsecaseProvider._();
+@ProviderFor(createPostUseCase)
+final createPostUseCaseProvider = CreatePostUseCaseProvider._();
 
-final class CreatePostUsecaseProvider
+final class CreatePostUseCaseProvider
     extends
         $FunctionalProvider<
-          CreatePostUsecase,
-          CreatePostUsecase,
-          CreatePostUsecase
+          CreatePostUseCase,
+          CreatePostUseCase,
+          CreatePostUseCase
         >
-    with $Provider<CreatePostUsecase> {
-  CreatePostUsecaseProvider._()
+    with $Provider<CreatePostUseCase> {
+  CreatePostUseCaseProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'createPostUsecaseProvider',
+        name: r'createPostUseCaseProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$createPostUsecaseHash();
+  String debugGetCreateSourceHash() => _$createPostUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<CreatePostUsecase> $createElement(
+  $ProviderElement<CreatePostUseCase> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  CreatePostUsecase create(Ref ref) {
-    return createPostUsecase(ref);
+  CreatePostUseCase create(Ref ref) {
+    return createPostUseCase(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(CreatePostUsecase value) {
+  Override overrideWithValue(CreatePostUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<CreatePostUsecase>(value),
+      providerOverride: $SyncValueProvider<CreatePostUseCase>(value),
     );
   }
 }
 
-String _$createPostUsecaseHash() => r'b44472d17b5afd0e0cbb0c6b8df44a39faed4bf9';
+String _$createPostUseCaseHash() => r'2fb815dca8947b12db808ec9abf514fe6e882c41';
 
-@ProviderFor(uploadPostImageUsecase)
-final uploadPostImageUsecaseProvider = UploadPostImageUsecaseProvider._();
+@ProviderFor(uploadPostImageUseCase)
+final uploadPostImageUseCaseProvider = UploadPostImageUseCaseProvider._();
 
-final class UploadPostImageUsecaseProvider
+final class UploadPostImageUseCaseProvider
     extends
         $FunctionalProvider<
-          UploadPostImageUsecase,
-          UploadPostImageUsecase,
-          UploadPostImageUsecase
+          UploadPostImageUseCase,
+          UploadPostImageUseCase,
+          UploadPostImageUseCase
         >
-    with $Provider<UploadPostImageUsecase> {
-  UploadPostImageUsecaseProvider._()
+    with $Provider<UploadPostImageUseCase> {
+  UploadPostImageUseCaseProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'uploadPostImageUsecaseProvider',
+        name: r'uploadPostImageUseCaseProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$uploadPostImageUsecaseHash();
+  String debugGetCreateSourceHash() => _$uploadPostImageUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<UploadPostImageUsecase> $createElement(
+  $ProviderElement<UploadPostImageUseCase> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  UploadPostImageUsecase create(Ref ref) {
-    return uploadPostImageUsecase(ref);
+  UploadPostImageUseCase create(Ref ref) {
+    return uploadPostImageUseCase(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(UploadPostImageUsecase value) {
+  Override overrideWithValue(UploadPostImageUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<UploadPostImageUsecase>(value),
+      providerOverride: $SyncValueProvider<UploadPostImageUseCase>(value),
     );
   }
 }
 
-String _$uploadPostImageUsecaseHash() =>
-    r'73fd68f148340d4904386f521e2cdd9b853b7431';
+String _$uploadPostImageUseCaseHash() =>
+    r'e192f5c45eef12cceadb2fc3fd441117e08a285e';
 
-@ProviderFor(getPostDetailUsecase)
-final getPostDetailUsecaseProvider = GetPostDetailUsecaseProvider._();
+@ProviderFor(getPostDetailUseCase)
+final getPostDetailUseCaseProvider = GetPostDetailUseCaseProvider._();
 
-final class GetPostDetailUsecaseProvider
+final class GetPostDetailUseCaseProvider
     extends
         $FunctionalProvider<
-          GetPostDetailUsecase,
-          GetPostDetailUsecase,
-          GetPostDetailUsecase
+          GetPostDetailUseCase,
+          GetPostDetailUseCase,
+          GetPostDetailUseCase
         >
-    with $Provider<GetPostDetailUsecase> {
-  GetPostDetailUsecaseProvider._()
+    with $Provider<GetPostDetailUseCase> {
+  GetPostDetailUseCaseProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'getPostDetailUsecaseProvider',
+        name: r'getPostDetailUseCaseProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$getPostDetailUsecaseHash();
+  String debugGetCreateSourceHash() => _$getPostDetailUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<GetPostDetailUsecase> $createElement(
+  $ProviderElement<GetPostDetailUseCase> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  GetPostDetailUsecase create(Ref ref) {
-    return getPostDetailUsecase(ref);
+  GetPostDetailUseCase create(Ref ref) {
+    return getPostDetailUseCase(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(GetPostDetailUsecase value) {
+  Override overrideWithValue(GetPostDetailUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<GetPostDetailUsecase>(value),
+      providerOverride: $SyncValueProvider<GetPostDetailUseCase>(value),
     );
   }
 }
 
-String _$getPostDetailUsecaseHash() =>
-    r'9a5782b58d84850932ad65c5c8836abb93aafcbe';
+String _$getPostDetailUseCaseHash() =>
+    r'd55c5d47664c8a19ea471f71fc484e36454489f0';
 
-@ProviderFor(getCommentsUsecase)
-final getCommentsUsecaseProvider = GetCommentsUsecaseProvider._();
+@ProviderFor(deletePostUseCase)
+final deletePostUseCaseProvider = DeletePostUseCaseProvider._();
 
-final class GetCommentsUsecaseProvider
+final class DeletePostUseCaseProvider
     extends
         $FunctionalProvider<
-          GetCommentsUsecase,
-          GetCommentsUsecase,
-          GetCommentsUsecase
+          DeletePostUseCase,
+          DeletePostUseCase,
+          DeletePostUseCase
         >
-    with $Provider<GetCommentsUsecase> {
-  GetCommentsUsecaseProvider._()
+    with $Provider<DeletePostUseCase> {
+  DeletePostUseCaseProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'getCommentsUsecaseProvider',
+        name: r'deletePostUseCaseProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$getCommentsUsecaseHash();
+  String debugGetCreateSourceHash() => _$deletePostUseCaseHash();
 
   @$internal
   @override
-  $ProviderElement<GetCommentsUsecase> $createElement(
+  $ProviderElement<DeletePostUseCase> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  GetCommentsUsecase create(Ref ref) {
-    return getCommentsUsecase(ref);
+  DeletePostUseCase create(Ref ref) {
+    return deletePostUseCase(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(GetCommentsUsecase value) {
+  Override overrideWithValue(DeletePostUseCase value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<GetCommentsUsecase>(value),
+      providerOverride: $SyncValueProvider<DeletePostUseCase>(value),
     );
   }
 }
 
-String _$getCommentsUsecaseHash() =>
-    r'c90ef7419cd513afaef628746c0e390aa75264d6';
+String _$deletePostUseCaseHash() => r'fbf5442b71ba38648c5fa33a882a050ad63d7adf';
+
+@ProviderFor(deletePostFolderUseCase)
+final deletePostFolderUseCaseProvider = DeletePostFolderUseCaseProvider._();
+
+final class DeletePostFolderUseCaseProvider
+    extends
+        $FunctionalProvider<
+          DeletePostFolderUseCase,
+          DeletePostFolderUseCase,
+          DeletePostFolderUseCase
+        >
+    with $Provider<DeletePostFolderUseCase> {
+  DeletePostFolderUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deletePostFolderUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$deletePostFolderUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<DeletePostFolderUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DeletePostFolderUseCase create(Ref ref) {
+    return deletePostFolderUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DeletePostFolderUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DeletePostFolderUseCase>(value),
+    );
+  }
+}
+
+String _$deletePostFolderUseCaseHash() =>
+    r'b95ceff8addb08eab26d02749e56e94a41da8ae6';
+
+@ProviderFor(updatePostUseCase)
+final updatePostUseCaseProvider = UpdatePostUseCaseProvider._();
+
+final class UpdatePostUseCaseProvider
+    extends
+        $FunctionalProvider<
+          UpdatePostUseCase,
+          UpdatePostUseCase,
+          UpdatePostUseCase
+        >
+    with $Provider<UpdatePostUseCase> {
+  UpdatePostUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'updatePostUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$updatePostUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<UpdatePostUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  UpdatePostUseCase create(Ref ref) {
+    return updatePostUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(UpdatePostUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<UpdatePostUseCase>(value),
+    );
+  }
+}
+
+String _$updatePostUseCaseHash() => r'248a071a3fc6d4c3a270d96670e2f958a5cbfe35';
+
+@ProviderFor(getCommentsUseCase)
+final getCommentsUseCaseProvider = GetCommentsUseCaseProvider._();
+
+final class GetCommentsUseCaseProvider
+    extends
+        $FunctionalProvider<
+          GetCommentsUseCase,
+          GetCommentsUseCase,
+          GetCommentsUseCase
+        >
+    with $Provider<GetCommentsUseCase> {
+  GetCommentsUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getCommentsUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getCommentsUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetCommentsUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetCommentsUseCase create(Ref ref) {
+    return getCommentsUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetCommentsUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetCommentsUseCase>(value),
+    );
+  }
+}
+
+String _$getCommentsUseCaseHash() =>
+    r'57966060f31c6c6e7e616de006f60432ffe97137';
+
+@ProviderFor(toggleLikeUseCase)
+final toggleLikeUseCaseProvider = ToggleLikeUseCaseProvider._();
+
+final class ToggleLikeUseCaseProvider
+    extends
+        $FunctionalProvider<
+          ToggleLikeUseCase,
+          ToggleLikeUseCase,
+          ToggleLikeUseCase
+        >
+    with $Provider<ToggleLikeUseCase> {
+  ToggleLikeUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'toggleLikeUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$toggleLikeUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<ToggleLikeUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  ToggleLikeUseCase create(Ref ref) {
+    return toggleLikeUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ToggleLikeUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ToggleLikeUseCase>(value),
+    );
+  }
+}
+
+String _$toggleLikeUseCaseHash() => r'7f684b0a9f75c75793a558efab651ccdef97eca1';
+
+@ProviderFor(createCommentUseCase)
+final createCommentUseCaseProvider = CreateCommentUseCaseProvider._();
+
+final class CreateCommentUseCaseProvider
+    extends
+        $FunctionalProvider<
+          CreateCommentUseCase,
+          CreateCommentUseCase,
+          CreateCommentUseCase
+        >
+    with $Provider<CreateCommentUseCase> {
+  CreateCommentUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'createCommentUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$createCommentUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<CreateCommentUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CreateCommentUseCase create(Ref ref) {
+    return createCommentUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CreateCommentUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CreateCommentUseCase>(value),
+    );
+  }
+}
+
+String _$createCommentUseCaseHash() =>
+    r'33b9cd1380e2d50ddfc5f16766ac66080988976c';
+
+@ProviderFor(deleteCommentUseCase)
+final deleteCommentUseCaseProvider = DeleteCommentUseCaseProvider._();
+
+final class DeleteCommentUseCaseProvider
+    extends
+        $FunctionalProvider<
+          DeleteCommentUseCase,
+          DeleteCommentUseCase,
+          DeleteCommentUseCase
+        >
+    with $Provider<DeleteCommentUseCase> {
+  DeleteCommentUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'deleteCommentUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$deleteCommentUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<DeleteCommentUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  DeleteCommentUseCase create(Ref ref) {
+    return deleteCommentUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DeleteCommentUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DeleteCommentUseCase>(value),
+    );
+  }
+}
+
+String _$deleteCommentUseCaseHash() =>
+    r'e7b5e9034e8497e9826d5ccd3773d97adb838649';
+
+@ProviderFor(updateCommentUseCase)
+final updateCommentUseCaseProvider = UpdateCommentUseCaseProvider._();
+
+final class UpdateCommentUseCaseProvider
+    extends
+        $FunctionalProvider<
+          UpdateCommentUseCase,
+          UpdateCommentUseCase,
+          UpdateCommentUseCase
+        >
+    with $Provider<UpdateCommentUseCase> {
+  UpdateCommentUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'updateCommentUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$updateCommentUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<UpdateCommentUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  UpdateCommentUseCase create(Ref ref) {
+    return updateCommentUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(UpdateCommentUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<UpdateCommentUseCase>(value),
+    );
+  }
+}
+
+String _$updateCommentUseCaseHash() =>
+    r'0c4d242dc2ad7dfd70dc81e7a82e253efc3d2486';
+
+@ProviderFor(getMyPostsUseCase)
+final getMyPostsUseCaseProvider = GetMyPostsUseCaseProvider._();
+
+final class GetMyPostsUseCaseProvider
+    extends
+        $FunctionalProvider<
+          GetMyPostsUseCase,
+          GetMyPostsUseCase,
+          GetMyPostsUseCase
+        >
+    with $Provider<GetMyPostsUseCase> {
+  GetMyPostsUseCaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'getMyPostsUseCaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$getMyPostsUseCaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<GetMyPostsUseCase> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  GetMyPostsUseCase create(Ref ref) {
+    return getMyPostsUseCase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(GetMyPostsUseCase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<GetMyPostsUseCase>(value),
+    );
+  }
+}
+
+String _$getMyPostsUseCaseHash() => r'aec9b573da3887d12e075dd9fe5e1f57236b41a2';

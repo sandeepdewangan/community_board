@@ -1,5 +1,5 @@
 name: domain
-description: "The Domain layer shared across all apps"
+description: "The domain layer shared across all apps"
 publish_to: "none"
 version: 0.0.1
 

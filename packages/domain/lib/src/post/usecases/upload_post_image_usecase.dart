@@ -5,7 +5,8 @@ import 'package:core/usecase.dart';
 import 'package:equatable/equatable.dart';
 import 'package:fpdart/fpdart.dart';
 
-import '../../../post.dart';
+import '../dto/image_upload_result.dart';
+import '../repositories/post_repository.dart';
 
 class UploadPostImageParams extends Equatable {
   const UploadPostImageParams({required this.image, this.postId});
@@ -17,9 +18,10 @@ class UploadPostImageParams extends Equatable {
   List<Object?> get props => [image, postId];
 }
 
-class UploadPostImageUsecase
+class UploadPostImageUseCase
     implements UseCase<ImageUploadResult, UploadPostImageParams> {
-  UploadPostImageUsecase({required this._postRepository});
+  UploadPostImageUseCase({required this._postRepository});
+
   final PostRepository _postRepository;
 
   @override

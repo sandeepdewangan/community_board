@@ -1,5 +1,5 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../features/auth/presentation/controllers/auth_controller.dart';
@@ -24,74 +24,72 @@ GoRouter router(Ref ref) {
   final authRefresh = ValueNotifier<int>(0);
   ref.onDispose(authRefresh.dispose);
 
-  ref.listen<AuthState>(authControllerProvider, (prev, next) {
+  ref.listen<AuthState>(authControllerProvider, (previous, next) {
     authRefresh.value++;
   });
 
   return GoRouter(
-    initialLocation: RoutePath.splash,
+    initialLocation: RoutePaths.splash,
     refreshListenable: authRefresh,
     redirect: (BuildContext context, GoRouterState state) {
       final authStatus = ref.read(authControllerProvider).status;
       final location = state.matchedLocation;
-      final isSplash = location == RoutePath.splash;
+
+      final isSplash = location == RoutePaths.splash;
       final isAuthRoute =
-          location == RoutePath.login || location == RoutePath.signup;
+          location == RoutePaths.login || location == RoutePaths.signup;
+
       if (authStatus == AuthStatus.unknown) {
-        return isSplash ? null : RoutePath.splash;
+        return isSplash ? null : RoutePaths.splash;
       }
+
       if (authStatus == AuthStatus.authenticated) {
-        if (isSplash || isAuthRoute) return RoutePath.post;
+        if (isSplash || isAuthRoute) return RoutePaths.post;
       } else {
-        if (!isAuthRoute) return RoutePath.login;
+        if (!isAuthRoute) return RoutePaths.login;
       }
+
       return null;
     },
     routes: [
-      // Splash
       GoRoute(
-        path: RoutePath.splash,
+        path: RoutePaths.splash,
         name: RouteNames.splash,
         builder: (BuildContext context, GoRouterState state) {
           return const SplashPage();
         },
       ),
-      // Login
       GoRoute(
-        path: RoutePath.login,
+        path: RoutePaths.login,
         name: RouteNames.login,
         builder: (BuildContext context, GoRouterState state) {
           return const LoginPage();
         },
       ),
-      // Signup
       GoRoute(
-        path: RoutePath.signup,
+        path: RoutePaths.signup,
         name: RouteNames.signup,
         builder: (BuildContext context, GoRouterState state) {
           return const SignupPage();
         },
       ),
-      // Create Post
       GoRoute(
-        path: RoutePath.postCreate,
+        path: RoutePaths.postCreate,
         name: RouteNames.postCreate,
         builder: (BuildContext context, GoRouterState state) {
           return const PostFormPage();
         },
       ),
-      // User profile
       GoRoute(
-        path: RoutePath.userDetail,
+        path: RoutePaths.userDetail,
         name: RouteNames.userDetail,
         builder: (BuildContext context, GoRouterState state) {
           final userId = state.pathParameters['userId']!;
           return UserProfilePage(userId: userId);
         },
       ),
-      // Post detail
       GoRoute(
-        path: RoutePath.postDetail,
+        path: RoutePaths.postDetail,
         name: RouteNames.postDetail,
         builder: (BuildContext context, GoRouterState state) {
           final postId = state.pathParameters['postId']!;
@@ -99,10 +97,10 @@ GoRouter router(Ref ref) {
         },
         routes: [
           GoRoute(
-            path: RoutePath.postEdit,
+            path: RoutePaths.postEdit,
             name: RouteNames.postEdit,
             builder: (BuildContext context, GoRouterState state) {
-              final postId = state.pathParameters['postId']!;
+              final postId = state.pathParameters['postId'];
               return PostFormPage(postId: postId);
             },
           ),
@@ -122,7 +120,7 @@ GoRouter router(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: RoutePath.post,
+                path: RoutePaths.post,
                 name: RouteNames.post,
                 builder: (BuildContext context, GoRouterState state) {
                   return const PostPage();
@@ -134,7 +132,7 @@ GoRouter router(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: RoutePath.search,
+                path: RoutePaths.search,
                 name: RouteNames.search,
                 builder: (BuildContext context, GoRouterState state) {
                   return const SearchPage();
@@ -146,14 +144,14 @@ GoRouter router(Ref ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: RoutePath.profile,
+                path: RoutePaths.profile,
                 name: RouteNames.profile,
                 builder: (BuildContext context, GoRouterState state) {
                   return const MyProfilePage();
                 },
                 routes: [
                   GoRoute(
-                    path: RoutePath.profileEdit,
+                    path: RoutePaths.profileEdit,
                     name: RouteNames.profileEdit,
                     builder: (BuildContext context, GoRouterState state) {
                       return const EditProfilePage();
@@ -166,7 +164,7 @@ GoRouter router(Ref ref) {
         ],
       ),
     ],
-    errorBuilder: (context, state) {
+    errorBuilder: (BuildContext context, GoRouterState state) {
       return ErrorPage(error: state.error);
     },
   );

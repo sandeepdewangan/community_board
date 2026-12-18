@@ -1,14 +1,13 @@
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/errors/presentation_failure_exception.dart';
 import '../../../../core/widgets/async_error_retry.dart';
-import '../../controllers/comment_list_state.dart';
+import '../controllers/comment_list_state.dart';
 import 'comment_card.dart';
 
 class CommentListView extends StatelessWidget {
-  const new({
+  const CommentListView({
     super.key,
     required this.postId,
     required this.asyncState,
@@ -23,11 +22,9 @@ class CommentListView extends StatelessWidget {
   Widget build(BuildContext context) {
     return asyncState.when(
       loading: () => const SliverFillRemaining(
-        child: Center(
-          child: CircularProgressIndicator(),
-        ),
+        child: Center(child: CircularProgressIndicator()),
       ),
-      error: (_, err) => AsyncErrorRetrySliver(
+      error: (err, _) => AsyncErrorRetrySliver(
         message: presentationFailureMessage(err),
         onRetry: onRetry,
       ),
@@ -35,10 +32,9 @@ class CommentListView extends StatelessWidget {
         switch (state.status) {
           case CommentListStatus.initial:
             return const SliverFillRemaining(
-              child: Center(
-                child: CircularProgressIndicator(),
-              ),
+              child: Center(child: CircularProgressIndicator()),
             );
+
           case _:
             if (state.comments.isEmpty &&
                 state.status != CommentListStatus.refreshing &&
@@ -46,31 +42,28 @@ class CommentListView extends StatelessWidget {
                 state.status != CommentListStatus.fetchingNextPage) {
               return const SliverToBoxAdapter(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: 32,
-                  ),
-                  child: Center(
-                    child: Text('No comments yet'),
-                  ),
+                  padding: EdgeInsets.symmetric(vertical: 32),
+                  child: Center(child: Text('No comments yet')),
                 ),
               );
             }
+
             final showRefreshBar = state.status == CommentListStatus.refreshing;
             final showFooterLoader =
                 state.status == CommentListStatus.fetchingNextPage;
             final extraFooterSlot = !state.hasReachedMax;
+
             final headerCount = showRefreshBar ? 1 : 0;
             final itemCount =
                 headerCount + state.comments.length + (extraFooterSlot ? 1 : 0);
+
             return SliverList.builder(
               itemCount: itemCount,
               itemBuilder: (context, index) {
                 if (showRefreshBar && index == 0) {
                   return const Padding(
                     padding: EdgeInsets.only(bottom: 8),
-                    child: LinearProgressIndicator(
-                      minHeight: 2,
-                    ),
+                    child: LinearProgressIndicator(minHeight: 2),
                   );
                 }
                 final commentIndex = index - headerCount;
@@ -83,7 +76,7 @@ class CommentListView extends StatelessWidget {
                 return showFooterLoader
                     ? const Center(
                         child: Padding(
-                          padding: EdgeInsets.all(16),
+                          padding: EdgeInsets.all(16.0),
                           child: CircularProgressIndicator(),
                         ),
                       )

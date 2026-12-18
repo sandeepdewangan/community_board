@@ -6,9 +6,9 @@ import '../../../../core/providers/supabase_providers.dart';
 
 part 'auth_providers.g.dart';
 
-// ---------------------------------------------------
-// Data Layer Provider
-// ---------------------------------------------------
+// --------------------------------------------------------------------
+// DataLayer providers
+// --------------------------------------------------------------------
 
 @riverpod
 AuthRemoteDataSource authRemoteDataSource(Ref ref) {
@@ -19,26 +19,26 @@ AuthRemoteDataSource authRemoteDataSource(Ref ref) {
 
 @riverpod
 AuthRepository authRepository(Ref ref) {
-  return AuthRepoImpl(
+  return AuthRepositoryImpl(
     authRemoteDataSource: ref.watch(authRemoteDataSourceProvider),
   );
 }
 
-// ---------------------------------------------------
-// Domain Layer Provider
-// ---------------------------------------------------
+// --------------------------------------------------------------------
+// DomainLayer providers
+// --------------------------------------------------------------------
 
 @riverpod
-SignupUsecase signupUsecase(Ref ref) {
-  return SignupUsecase(authRepository: ref.watch(authRepositoryProvider));
+SignupUseCase signupUseCase(Ref ref) {
+  return SignupUseCase(authRepository: ref.watch(authRepositoryProvider));
 }
 
 @riverpod
-LoginUsecase loginUsecase(Ref ref) {
-  return LoginUsecase(authRepository: ref.watch(authRepositoryProvider));
+LoginUseCase loginUseCase(Ref ref) {
+  return LoginUseCase(authRepository: ref.watch(authRepositoryProvider));
 }
 
 @riverpod
-LogoutUsecase logoutUsecase(Ref ref) {
-  return LogoutUsecase(authRepository: ref.watch(authRepositoryProvider));
+LogoutUseCase logoutUseCase(Ref ref) {
+  return LogoutUseCase(authRepository: ref.watch(authRepositoryProvider));
 }
